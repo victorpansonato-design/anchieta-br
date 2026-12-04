@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Intro: clone of the load sequence of univet.rstheme.com/blue (F5 / first visit)
+   Values read from the site itself (theme.min.css, theme.min.js and the
+   Slider Revolution 7 JSON of module SR7_2_1) and checked frame by frame.
+
+   Preloader  white screen; 100px ring (3px #ebebec) with a 3px arc spinning
+              360 deg every 1.8s (ease-in-out); logo pulsing 1 -> 1.2 every .9s
+              (ease, alternate). On window "load" + 10ms it fades out in 300ms
+              (jQuery fadeOut, "swing").
+   Slider (t = 0 when the loader starts fading)
+     sky        fades in over the cream page (#f6f4ee): 0 -> 1, 1000ms, power2.inOut
+                (here: a cream veil shaped like the sky fades out over the photo;
+                per pixel that is the same cream*(1-e) + sky*e)
+     wordmark   drops into its mask: y -100% -> 0, opacity 0 -> 1, 1850ms, power4.inOut
+     eyebrow    (cap + "Graduacao . 5 anos") and title: Univet's timings (t 1040ms /
+                1480ms and t 1330ms / 1560ms, power3.inOut), but in one single
+                right -> left movement inside the mask, so the start of the words
+                arrives first and nothing is left to fill in at the end
+     right side (seal, stars, grade, button) slides in as one block from the right
+                edge of the screen to its place, no mask: t 990ms, 1000ms, power3.inOut
+   GSAP's powerN.inOut are the cubic / quart / quint in-out curves; they are
+   written below as exact linear() samples, with cubic-bezier fallbacks.
+   ========================================================================== */
+:root {
+  --ease-cubic: cubic-bezier(.645, .045, .355, 1);
+  --ease-quart: cubic-bezier(.77, 0, .175, 1);
+  --ease-quint: cubic-bezier(.86, 0, .07, 1);
+  --ease-swing: cubic-bezier(.37, 0, .63, 1);
+  --loader-arc: #1a5ca6;            /* Grupo Anchieta blue (Univet uses its primary colour) */
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-cubic: linear(0, 0, 0.0003, 0.001, 0.0023, 0.0045, 0.0078, 0.0124, 0.0185, 0.0264, 0.0362, 0.0481, 0.0625, 0.0795, 0.0992, 0.1221, 0.1481, 0.1777, 0.2109, 0.2481, 0.2894, 0.335, 0.3851, 0.4401, 0.5, 0.5599, 0.6149, 0.665, 0.7106, 0.7519, 0.7891, 0.8223, 0.8519, 0.8779, 0.9008, 0.9205, 0.9375, 0.9519, 0.9638, 0.9736, 0.9815, 0.9876, 0.9922, 0.9955, 0.9977, 0.999, 0.9997, 1, 1);
+    --ease-quart: linear(0, 0, 0, 0.0001, 0.0004, 0.0009, 0.002, 0.0036, 0.0062, 0.0099, 0.0151, 0.0221, 0.0312, 0.043, 0.0579, 0.0763, 0.0988, 0.1259, 0.1582, 0.1964, 0.2411, 0.2931, 0.353, 0.4217, 0.5, 0.5783, 0.647, 0.7069, 0.7589, 0.8036, 0.8418, 0.8741, 0.9012, 0.9237, 0.9421, 0.957, 0.9688, 0.9779, 0.9849, 0.9901, 0.9938, 0.9964, 0.998, 0.9991, 0.9996, 0.9999, 1, 1, 1);
+    --ease-quint: linear(0, 0, 0, 0, 0.0001, 0.0002, 0.0005, 0.0011, 0.0021, 0.0037, 0.0063, 0.0101, 0.0156, 0.0233, 0.0338, 0.0477, 0.0658, 0.0892, 0.1187, 0.1555, 0.2009, 0.2565, 0.3236, 0.4042, 0.5, 0.5958, 0.6764, 0.7435, 0.7991, 0.8445, 0.8813, 0.9108, 0.9342, 0.9523, 0.9662, 0.9767, 0.9844, 0.9899, 0.9937, 0.9963, 0.9979, 0.9989, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1);
+    --ease-swing: linear(0, 0.0043, 0.017, 0.0381, 0.067, 0.1033, 0.1464, 0.1956, 0.25, 0.3087, 0.3706, 0.4347, 0.5, 0.5653, 0.6294, 0.6913, 0.75, 0.8044, 0.8536, 0.8967, 0.933, 0.9619, 0.983, 0.9957, 1);
+  }
+}
+
+/* ---- preloader ----------------------------------------------------------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #fff;
+  transition: opacity .3s var(--ease-swing), visibility 0s linear .3s;
+}
+html:not(.js-intro) .loader { display: none; }
+html.is-ready .loader { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border: 3px solid #ebebec;
+  border-radius: 50%;
+}
+.loader__ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-top: 3px solid var(--loader-arc);
+  border-radius: 50%;
+  animation: loader-spin 1.8s ease-in-out infinite;
+}
+.loader__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  display: flex;
+  justify-content: center;
+}
+.loader__icon img {
+  width: 56px;                      /* our logo is wide (2.85:1): 56px leaves room inside the ring at 1.2x */
+  height: auto;
+  animation: loader-pulse .9s ease infinite alternate;
+}
+@keyframes loader-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes loader-pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.2); }
+}
+
+/* ---- slider intro -------------------------------------------------------- */
+.is-ready .hero__flash { animation: intro-veil 1s var(--ease-cubic) backwards; }
+
+.is-ready .hero__wordmark { animation: intro-drop 1.85s var(--ease-quint) backwards; }
+
+.is-ready .hero__eyebrow { animation: intro-mask-right 1.48s var(--ease-quart) 1.04s backwards; }
+.is-ready .hero__title   { animation: intro-mask-right 1.56s var(--ease-quart) 1.33s backwards; }
+
+/* the right-hand block starts with its left edge (the seal, x 1232) at the right edge of the screen */
+.hero__seal, .hero__stars, .hero__grade, .btn--prices { --from-right: calc(var(--rating-gutter) + var(--u) * 544.5); }
+.is-ready .hero__seal,
+.is-ready .hero__stars,
+.is-ready .hero__grade,
+.is-ready .btn--prices { animation: intro-from-right 1s var(--ease-quart) .99s backwards; }
+
+@keyframes intro-veil {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes intro-drop {                /* -100% of the mask height */
+  from { transform: translateY(calc(var(--letter-unit) * -467.5)); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes intro-from-right {
+  from { transform: translateX(var(--from-right)); }
+  to   { transform: none; }
+}
+/* a mask that stays put while the content slides in from its right: the clip moves against the transform */
+@keyframes intro-mask-right {
+  from { transform: translateX(100%); clip-path: inset(0 100% 0 0); opacity: 0; }
+  to   { transform: none; clip-path: inset(0); opacity: 1; }
+}
+
+@container page (width < max(960px, 83em)) {
+  .hero__seal, .hero__stars, .hero__grade, .btn--prices { --from-right: 100vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__ring::before, .loader__icon img { animation-duration: 3s; }
+  .is-ready :is(.hero__flash, .hero__wordmark, .hero__eyebrow, .hero__title,
+                .hero__seal, .hero__stars, .hero__grade, .btn--prices) { animation: none; }
+}

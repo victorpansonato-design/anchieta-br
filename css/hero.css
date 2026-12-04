@@ -1,0 +1,1060 @@
+/* ==========================================================================
+   Grupo Anchieta — Hero "Bacharelado em Direito"
+   The interface and the campus artwork are sized from the desktop reference.
+   ========================================================================== */
+
+:root {
+  --p: calc(var(--ui, .833333) * 1px);
+  --blue-900: #063f8c;
+  --sky: #0a4a9c;
+  --yellow: #ffc830;
+  --ui-white: #f5f9ff;     /* header text */
+  --text-white: #f8fbff;   /* hero text */
+  --shade: 6 27 31;              /* rgb of the bottom shade */
+  --wa: #25d366;
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Bitter", Georgia, serif;
+  --font-display: "Montserrat", "Inter", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  container: page / inline-size;
+  background: var(--sky);
+  color: var(--text-white);
+  font-family: var(--font-ui);
+  /* Container breakpoints in em track the space the scaled controls need. */
+  font-size: calc(var(--p) * 16);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+p, h1 { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+
+/* The desktop hero fills the window with room for its content in short viewports. */
+.top {
+  --shade-gradient: linear-gradient(to bottom,
+    rgb(var(--shade) / 0)     0.00%,  /* y 740  */
+    rgb(var(--shade) / .065)  5.88%,  /* y 760  */
+    rgb(var(--shade) / .136)  14.71%,  /* y 790  */
+    rgb(var(--shade) / .268)  23.53%,  /* y 820  */
+    rgb(var(--shade) / .42)   32.35%,  /* y 850  */
+    rgb(var(--shade) / .53)   41.18%,  /* y 880  */
+    rgb(var(--shade) / .624)  50.00%,  /* y 910  */
+    rgb(var(--shade) / .696)  58.82%,  /* y 940  */
+    rgb(var(--shade) / .755)  67.65%,  /* y 970  */
+    rgb(var(--shade) / .79)   76.47%,  /* y 1000 */
+    rgb(var(--shade) / .822)  85.29%,  /* y 1030 */
+    rgb(var(--shade) / .852)  94.12%,  /* y 1060 */
+    rgb(var(--shade) / .862)  100%);   /* y 1080 */
+
+  position: relative;
+  container-type: size;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: calc(var(--p) * 430);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--sky);
+}
+
+/* The gutters tighten when the window has less space, while --u stays in CSS pixels. */
+.top * {
+  --u: var(--p);
+  --gl: max(calc(var(--p) * 24), min(7.474cqw, 50cqw - var(--p) * 816.5));
+  --gr: max(calc(var(--p) * 24), var(--gl) - .42cqw);
+  --rating-gutter: max(var(--gr), var(--p) * 104);
+  --dock: calc(100cqh - var(--p) * 1073.5);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Art layers: photo → ANCHIETA wordmark → building cut-out → bottom shade
+   -------------------------------------------------------------------------- */
+.hero { position: absolute; inset: 0; }
+
+.hero__backdrop { position: absolute; inset: 0; overflow: hidden; }
+
+.hero__art {
+  --art-reference-width: calc(var(--p) * 2304);
+  --art-offset: calc((var(--gl) - var(--gr)) / 2);
+  --art-width: max(100cqw + 2 * var(--art-offset), 100cqh * 16 / 9, var(--art-reference-width));
+  --a: calc(var(--art-width) / 1920);
+  --lift: min(var(--a) * 30, max(0px, (var(--a) * 1080 - 100cqh) * .25));
+  position: absolute;
+  left: calc(50% + var(--art-offset));
+  top: calc(-1 * var(--lift));
+  translate: -50% 0;
+  width: var(--art-width);
+  height: calc(var(--a) * 1080);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* everything that belongs to the bottom of the screen */
+.hero__course,
+.hero__seal,
+.hero__rating,
+.whatsapp { translate: 0 var(--dock); }
+
+.hero__bg,
+.hero__flash {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* The wordmark sits in a mask (overflow hidden) that frames the letters the way
+   Univet's text box frames "UNIVET": from 22.5% of the cap height above the
+   letters (y 74.6) to just under the baseline (y 542.1). The intro drops the
+   letters into it. */
+.hero__wordmark-mask {
+  --letter-unit: calc(var(--art-reference-width) / 1920);
+  --letter-lift: min(var(--letter-unit) * 30, max(0px, (var(--letter-unit) * 1080 - 100cqh) * .25));
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(var(--letter-unit) * 74.6 + var(--lift) - var(--letter-lift));
+  width: var(--art-reference-width);
+  height: calc(var(--letter-unit) * 467.5);
+  overflow: hidden;
+}
+.hero__wordmark {
+  position: absolute;
+  left: 0;
+  top: calc(var(--letter-unit) * 65.4); /* y 140 in the frame */
+  width: 100%;
+  height: calc(var(--letter-unit) * 410);
+}
+
+/* building cut-out in front of the wordmark (y 140 -> 550) */
+.hero__fg {
+  position: absolute;
+  left: 0;
+  top: calc(var(--a) * 140);
+  width: 100%;
+  height: calc(var(--a) * 410);
+}
+
+/* intro only: a cream veil shaped like the sky, faded out by css/intro.css */
+.hero__flash { opacity: 0; }
+
+/* bottom shade: sits under the text at the bottom of the screen. 340px tall at
+   1080 (y 740 → 1080 in the mockup), never less than the same share of a taller hero */
+.hero__shade {
+  position: absolute;
+  width: 100%;
+  --sh: max(var(--p) * 340, 31.48cqh);
+  top: calc(100cqh - var(--sh) + var(--lift));
+  height: var(--sh);
+  background: var(--shade-gradient);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  --drawer: 0;
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  height: calc(var(--u) * 150);
+  color: var(--ui-white);
+}
+
+.site-header__logo {
+  position: absolute;
+  left: calc(var(--gl) + var(--u) * 0.5);    /* x 144 */
+  top: calc(var(--u) * 36);
+  width: calc(var(--u) * 228);
+  height: calc(var(--u) * 80);
+}
+.site-header__logo img { width: 100%; height: 100%; }
+
+.site-nav__list {
+  position: absolute;
+  /* Centre the links between the right edge of the logo and the Acessos button. */
+  left: calc(50cqw + (var(--gl) - var(--gr)) / 2 - var(--u) * 27.75);
+  translate: -50% 0;
+  top: calc(var(--u) * 70.5);
+  display: flex;
+  gap: calc(var(--u) * 32.4);
+}
+.site-nav__list > li { display: flex; }   /* no inherited 16px strut when scaled */
+
+.site-nav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 4.6);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 24);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.site-nav__chevron {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.025;          /* 1.35px at 16px */
+  stroke-linejoin: round;
+  position: relative;
+  top: calc(var(--u) * -5.5);   /* icon box y 69–85 */
+}
+
+.access-btn {
+  position: absolute;
+  left: calc(100cqw - var(--gr) - var(--u) * 284);
+  top: calc(var(--u) * 60);
+  width: calc(var(--u) * 96);
+  height: calc(var(--u) * 34);
+  font-weight: 500;
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 24);
+  text-align: left;
+}
+.access-btn__icon {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 9.25);       /* y 69.25 */
+  width: calc(var(--u) * 19.5);
+  height: calc(var(--u) * 15.5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.access-btn__label {
+  position: absolute;
+  left: calc(var(--u) * 28.75);     /* pen x 1521.25 */
+  top: calc(var(--u) * 4.6);
+}
+
+.btn {
+  position: relative;
+  display: block;
+  background: var(--yellow);
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  transition: background-color .3s ease, transform .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn__label { position: absolute; }
+.btn__icon { position: absolute; fill: none; stroke: currentColor; }
+
+/* Hover (clone of Univet's "Apply Now", rs-button icon-anim-flip-right + text-anim-flip-top):
+   0.3s ease — yellow -> white; the label rolls out and its copy rolls in inside a
+   mask; the icon slides out to the right while its copy slides in from the left.
+   Matricule-se rolls the label upwards, Consulte Valores sideways (left -> right). */
+.btn:hover,
+.btn:focus-visible { background-color: #fff; }
+
+.btn__label { overflow: hidden; color: transparent; }
+.btn__label::before,
+.btn__label::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--btn-fg);
+  transition: transform .3s ease;
+}
+.btn--enroll .btn__label::before { transform: translateY(150%); }
+.btn--prices .btn__label::before { transform: translateX(-150%); }
+.btn:is(:hover, :focus-visible) .btn__label::before { transform: none; }
+.btn--enroll:is(:hover, :focus-visible) .btn__label::after { transform: translateY(-150%); }
+.btn--prices:is(:hover, :focus-visible) .btn__label::after { transform: translateX(150%); }
+
+.btn__icon { display: block; overflow: hidden; }
+.btn__icon > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform .3s ease;
+}
+.btn__icon > :last-child { transform: translateX(-150%); }
+.btn:is(:hover, :focus-visible) .btn__icon > * { transform: translateX(150%); }
+.btn:is(:hover, :focus-visible) .btn__icon > :last-child { transform: none; }
+
+.btn--enroll {
+  --btn-fg: #171409;
+  position: absolute;
+  left: calc(100cqw - var(--gr) - var(--u) * 156.5);
+  top: calc(var(--u) * 50.5);
+  width: calc(var(--u) * 156);
+  height: calc(var(--u) * 50);
+  font-weight: 600;
+  font-size: calc(var(--u) * 15.5);
+  line-height: calc(var(--u) * 24);
+}
+.btn--enroll .btn__label { left: calc(var(--u) * 18.5); top: calc(var(--u) * 13.25); }
+.btn--enroll .btn__icon {
+  left: calc(var(--u) * 123);   /* x 1743 */
+  top: calc(var(--u) * 17);     /* y 69 */
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  stroke-width: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Course block (bottom left)
+   -------------------------------------------------------------------------- */
+.hero__course {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  color: var(--text-white);
+}
+.hero__course > * { pointer-events: auto; }
+
+.hero__eyebrow {
+  position: absolute;
+  left: calc(var(--gl) + var(--u) * 0.5);    /* x 144 */
+  top: calc(var(--u) * 833);
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: calc(var(--u) * 23.5);
+  letter-spacing: calc(var(--u) * 0.625);
+  line-height: calc(var(--u) * 30);
+  white-space: nowrap;
+}
+.hero__eyebrow-line { display: flex; align-items: flex-start; }
+.hero__cap {
+  flex: none;
+  margin-top: calc(var(--u) * 3);
+  width: calc(var(--u) * 33);
+  height: calc(var(--u) * 23);
+  margin-right: calc(var(--u) * 12.13);   /* "Graduação" pen x 189.13 */
+  fill: #fff;
+}
+.hero__dot {
+  flex: none;
+  margin-top: calc(var(--u) * 12.6);
+  width: calc(var(--u) * 6.3);
+  height: calc(var(--u) * 6.3);
+  border-radius: 50%;
+  background: currentColor;
+  margin-left: calc(var(--u) * 11.86);
+  margin-right: calc(var(--u) * 12.67);
+}
+
+.hero__title {
+  position: absolute;
+  left: calc(var(--gl) - var(--u) * 2.44);   /* x 141.06 */
+  top: calc(var(--u) * 866);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: calc(var(--u) * 72);
+  line-height: calc(var(--u) * 79);
+  white-space: nowrap;
+}
+.hero__title span { display: block; }
+.hero__title span + span { margin-left: calc(var(--u) * 0.96); }
+
+/* --------------------------------------------------------------------------
+   Seal + rating (bottom right)
+   -------------------------------------------------------------------------- */
+.hero__seal {
+  position: absolute;
+  z-index: 2;
+  left: calc(100cqw - var(--rating-gutter) - var(--u) * 544.5);
+  top: calc(var(--u) * 814);
+  height: calc(var(--u) * 194);
+  width: auto;
+}
+
+/* hover: the medal tips a little to the left on its disc, the red ribbon tails go
+   diagonal, with a small spring (overshoots ~2deg and settles) */
+.hero__seal {
+  transform-origin: 50% 42%;          /* centre of the disc */
+  transition: rotate .7s cubic-bezier(.34, 1.56, .64, 1);
+}
+.hero__seal:hover { rotate: -10deg; }
+@media (prefers-reduced-motion: reduce) { .hero__seal { transition: none; } }
+
+.hero__rating {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__rating > * { pointer-events: auto; }
+
+.hero__stars {
+  position: absolute;
+  left: calc(100cqw - var(--rating-gutter) - var(--u) * 263.5);
+  top: calc(var(--u) * 833);
+  width: calc(var(--u) * 208);
+  height: calc(var(--u) * 37);
+}
+.hero__stars svg { width: 100%; height: 100%; fill: var(--yellow); }
+
+.hero__grade {
+  position: absolute;
+  left: calc(100cqw - var(--rating-gutter) - var(--u) * 291);
+  top: calc(var(--u) * 881);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(var(--u) * 34);
+  line-height: calc(var(--u) * 42);
+  color: var(--text-white);
+  white-space: nowrap;
+}
+
+.btn--prices {
+  --btn-fg: #092338;
+  position: absolute;
+  left: calc(100cqw - var(--rating-gutter) - var(--u) * 318.5);
+  top: calc(var(--u) * 938);
+  width: calc(var(--u) * 318);
+  height: calc(var(--u) * 70);
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: calc(var(--u) * 27);
+  line-height: calc(var(--u) * 34);
+}
+.btn--prices .btn__label { left: calc(var(--u) * 17.63); top: calc(var(--u) * 19); }
+.btn--prices .btn__icon {
+  left: calc(var(--u) * 274);   /* x 1732 */
+  top: calc(var(--u) * 24);     /* y 962 */
+  width: calc(var(--u) * 30);
+  height: calc(var(--u) * 24);
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp float
+   -------------------------------------------------------------------------- */
+.whatsapp {
+  position: absolute;
+  z-index: 4;
+  left: calc(100cqw - var(--u) * 82);
+  top: calc(var(--u) * 992.5);
+  width: calc(var(--u) * 60);
+  height: calc(var(--u) * 60);
+  border-radius: 50%;
+  background: var(--wa);
+  box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 6) rgb(0 0 0 / .18);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.whatsapp svg { width: calc(var(--u) * 36.9); height: calc(var(--u) * 36.9); fill: currentColor; }
+
+/* --------------------------------------------------------------------------
+   Header menus — frosted-glass curtain
+   The curtain drops from the top of the page and covers the header bar; its
+   height flows continuously between menus (see js/menu.js). Icons are Tabler
+   outline icons, all in one colour.
+   -------------------------------------------------------------------------- */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.site-header {
+  --ease-flow: cubic-bezier(.7, 0, .2, 1);     /* curtain + bar: smooth in/out */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);    /* content: quick out, soft landing */
+  --glass: rgb(4 24 62 / .52);
+  --line: rgb(255 255 255 / .1);
+  --text: #fff;
+  --text-2: rgb(255 255 255 / .62);
+  --text-3: rgb(255 255 255 / .42);
+  --icon: #a9bfe4;
+  --font-menu: "Plus Jakarta Sans", var(--font-ui);
+}
+
+/* ---- nav: fade the others, yellow bar under the active item --------------- */
+.site-nav__item,
+.access-btn { transition: opacity .35s ease; }
+.site-header.is-menu-open .site-nav__item:not([aria-expanded="true"]),
+.site-header.is-menu-open .access-btn:not([aria-expanded="true"]) { opacity: .5; }
+.site-header.is-menu-open .site-nav__item:hover,
+.site-header.is-menu-open .access-btn:hover { opacity: 1; }
+
+.site-nav__chevron { transition: rotate .4s var(--ease-out); }
+.site-nav__item[aria-expanded="true"] .site-nav__chevron { rotate: 180deg; }
+
+.site-nav__bar {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--u) * 8);
+  width: var(--bw, 0);
+  height: calc(var(--u) * 2);
+  translate: var(--bx, 0) 0;
+  border-radius: 2px;
+  background: var(--yellow);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate .55s var(--ease-flow), width .55s var(--ease-flow), opacity .3s ease;
+}
+.site-header.is-menu-open .site-nav__bar:not(.is-off) { opacity: 1; }
+.site-nav__bar.is-instant { transition: opacity .3s ease; }
+
+.access-btn::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 28.75);
+  right: calc(var(--u) * 6);
+  top: calc(var(--u) * 42.5);       /* same line as the nav bar (y 102.5) */
+  height: calc(var(--u) * 2);
+  border-radius: 2px;
+  background: var(--yellow);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale .45s var(--ease-flow);
+}
+.access-btn[aria-expanded="true"]::after { scale: 1 1; }
+
+/* ---- the curtain ----------------------------------------------------------- */
+.curtain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;                       /* under the logo, nav and buttons */
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(4 22 58 / .68) 0%, var(--glass) 100%);
+  -webkit-backdrop-filter: blur(34px) saturate(170%);
+          backdrop-filter: blur(34px) saturate(170%);
+  box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 80) calc(var(--u) * -30) rgb(0 6 24 / .55);
+  transition: height .62s var(--ease-flow);
+}
+.site-header.is-menu-open .curtain {
+  height: var(--ch, 0);
+  max-height: 100cqh;
+  overflow-y: auto;
+}
+
+/* hairline under the header bar (the bottom edge has none: the glass just ends) */
+.curtain::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--top, 0px) - 1px);
+  left: calc(var(--gl) + .5px);
+  right: calc(var(--gl) + .5px);
+  height: 1px;
+  background: var(--line);
+}
+
+.curtain__inner {
+  position: absolute;
+  left: calc(var(--gl) + .5px);
+  right: calc(var(--gl) + .5px);
+  top: var(--top, 0);
+}
+
+/* page behind dims a little while a menu is open */
+.nav-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgb(2 12 34 / .42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.site-header.is-menu-open + .nav-scrim { opacity: 1; }
+
+/* ---- panels: one visible at a time, sliding by direction ------------------- */
+.curtain .menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  visibility: hidden;
+  translate: var(--from, 0) 0;
+  transition: opacity .2s ease, translate .5s var(--ease-out), visibility 0s linear .5s;
+}
+.curtain .menu.is-active {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition: opacity .35s ease .08s, translate .55s var(--ease-out), visibility 0s;
+}
+.curtain .menu.is-leaving { opacity: 0; translate: var(--to, 0) 0; }
+
+@keyframes menu-rise {
+  from { opacity: 0; translate: 0 calc(var(--u) * 10); }
+  to   { opacity: 1; translate: 0 0; }
+}
+.curtain .menu.is-anim :is(.menu__intro, li, .menu__heading, .menu-promo, .menu-chip) {
+  animation: menu-rise .6s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 22ms + 70ms);
+}
+
+/* ---- panel layout ---------------------------------------------------------- */
+.menu {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 300) 1fr auto;
+  column-gap: calc(var(--u) * 56);
+  padding-top: calc(var(--u) * 30);
+  font-family: var(--font-menu);
+  color: var(--text);
+}
+
+.menu__intro { padding-top: calc(var(--u) * 6); }
+.menu__kicker {
+  font-family: var(--font-serif);
+  font-size: calc(var(--u) * 32);
+  font-weight: 600;
+  line-height: calc(var(--u) * 38);
+  letter-spacing: -.01em;
+}
+.menu__lead {
+  margin-top: calc(var(--u) * 12);
+  max-width: calc(var(--u) * 270);
+  font-size: calc(var(--u) * 15);
+  font-weight: 500;
+  line-height: calc(var(--u) * 23);
+  color: var(--text-2);
+}
+.menu__all {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  margin-top: calc(var(--u) * 24);
+  font-size: calc(var(--u) * 14.5);
+  font-weight: 700;
+  color: var(--yellow);
+}
+.menu__all-icon {
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: translate .4s var(--ease-out);
+}
+.menu__all:hover .menu__all-icon,
+.menu__all:focus-visible .menu__all-icon { translate: calc(var(--u) * 2) calc(var(--u) * -2); }
+
+.menu__body {
+  display: flex;
+  gap: calc(var(--u) * 28);
+  align-items: flex-start;
+}
+.menu__col {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  width: calc(var(--u) * 300);
+  align-content: start;
+}
+.menu__col:has(.menu__group) { width: calc(var(--u) * 284); gap: calc(var(--u) * 22); }
+.menu__stack { display: grid; gap: calc(var(--u) * 1); }
+
+.menu__heading {
+  padding: 0 calc(var(--u) * 12) calc(var(--u) * 10);
+  font-size: calc(var(--u) * 11.5);
+  font-weight: 700;
+  line-height: calc(var(--u) * 14);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ---- items ----------------------------------------------------------------- */
+.menu-item {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 22) 1fr calc(var(--u) * 16);
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 11) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 10);
+  color: var(--text);
+  transition: background-color .3s ease;
+}
+.menu-item:hover,
+.menu-item:focus-visible { background: rgb(255 255 255 / .075); }
+.menu-item:focus-visible { outline: 1px solid rgb(255 255 255 / .5); outline-offset: -1px; }
+
+.menu-item__icon {
+  align-self: start;
+  margin-top: calc(var(--u) * 1);
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 1.5;
+  transition: stroke .3s ease, translate .45s var(--ease-out);
+}
+.menu-item--compact .menu-item__icon { align-self: center; margin-top: 0; }
+.menu-item:hover .menu-item__icon,
+.menu-item:focus-visible .menu-item__icon { stroke: var(--yellow); }
+
+.menu-item__text { display: grid; gap: calc(var(--u) * 3); min-width: 0; }
+.menu-item__title {
+  font-size: calc(var(--u) * 15.5);
+  font-weight: 600;
+  line-height: calc(var(--u) * 21);
+  letter-spacing: -.005em;
+}
+.menu-item__desc {
+  font-size: calc(var(--u) * 13);
+  font-weight: 500;
+  line-height: calc(var(--u) * 18);
+  color: var(--text-2);
+}
+.menu-item--compact { padding: calc(var(--u) * 9) calc(var(--u) * 12); }
+.menu-item--compact .menu-item__title { font-size: calc(var(--u) * 15); font-weight: 500; }
+
+.menu-item__go {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2;
+  opacity: 0;
+  translate: calc(var(--u) * -6) 0;
+  transition: opacity .3s ease, translate .45s var(--ease-out);
+}
+.menu-item:hover .menu-item__go,
+.menu-item:focus-visible .menu-item__go { opacity: 1; translate: 0 0; }
+
+/* ---- promo (Graduação): editorial column, no card ----------------------------
+   Sits in the next column slot after the options, separated by a hairline.
+   Hover: the hairline warms to yellow, the rocket lifts off, the CTA underlines. */
+.menu-promo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "icon label" "title title" "text text" "cta cta";
+  align-content: start;
+  width: calc(var(--u) * 330);
+  margin-left: calc(var(--u) * 16);
+  padding: calc(var(--u) * 10) 0 calc(var(--u) * 6) calc(var(--u) * 40);
+  border-left: 1px solid rgb(255 255 255 / .12);
+  color: var(--text);
+  transition: border-color .5s ease;
+}
+.menu-promo:hover,
+.menu-promo:focus-visible { border-left-color: rgb(255 200 48 / .55); }
+.menu-promo:focus-visible { outline: 1px solid rgb(255 255 255 / .5); outline-offset: calc(var(--u) * 6); }
+
+.menu-promo__icon {
+  grid-area: icon;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 1.25;
+  transition: translate .6s var(--ease-out);
+}
+.menu-promo:hover .menu-promo__icon,
+.menu-promo:focus-visible .menu-promo__icon { translate: calc(var(--u) * 4) calc(var(--u) * -4); }
+
+.menu-promo__label {
+  grid-area: label;
+  justify-self: start;
+  align-self: center;
+  margin-left: calc(var(--u) * 14);
+  font-size: calc(var(--u) * 11.5);
+  font-weight: 700;
+  line-height: calc(var(--u) * 14);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.menu-promo__title {
+  grid-area: title;
+  margin-top: calc(var(--u) * 18);
+  font-family: var(--font-serif);
+  font-size: calc(var(--u) * 24);
+  font-weight: 600;
+  line-height: calc(var(--u) * 30);
+  letter-spacing: -.005em;
+}
+.menu-promo__text {
+  grid-area: text;
+  margin-top: calc(var(--u) * 8);
+  max-width: calc(var(--u) * 280);
+  font-size: calc(var(--u) * 14);
+  font-weight: 500;
+  line-height: calc(var(--u) * 21);
+  color: var(--text-2);
+}
+.menu-promo__cta {
+  grid-area: cta;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  margin-top: calc(var(--u) * 20);
+  font-size: calc(var(--u) * 14.5);
+  font-weight: 700;
+  line-height: calc(var(--u) * 20);
+  color: var(--yellow);
+}
+.menu-promo__cta-label {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .5s var(--ease-out);
+}
+.menu-promo:hover .menu-promo__cta-label,
+.menu-promo:focus-visible .menu-promo__cta-label { background-size: 100% 1px; }
+.menu-promo__arrow {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: translate .45s var(--ease-out);
+}
+.menu-promo:hover .menu-promo__arrow,
+.menu-promo:focus-visible .menu-promo__arrow { translate: calc(var(--u) * 3) 0; }
+
+/* ---- aside (Acessos) ------------------------------------------------------- */
+.menu__aside {
+  display: grid;
+  gap: calc(var(--u) * 1);
+  width: calc(var(--u) * 260);
+  align-content: start;
+}
+/* contact links: same pattern as the other options (no card) */
+.menu-chip {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 22) 1fr;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 9) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 15);
+  font-weight: 500;
+  line-height: calc(var(--u) * 21);
+  color: var(--text);
+  transition: background-color .3s ease;
+}
+.menu-chip:hover,
+.menu-chip:focus-visible { background: rgb(255 255 255 / .075); }
+.menu-chip:focus-visible { outline: 1px solid rgb(255 255 255 / .5); outline-offset: -1px; }
+.menu-chip__icon {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 1.5;
+  transition: stroke .3s ease;
+}
+.menu-chip:hover .menu-chip__icon { stroke: var(--yellow); }
+/* contact chips keep their real colours: red phone, WhatsApp brand mark */
+.menu-chip .menu-chip__icon--phone-filled,
+.menu-chip .menu-chip__icon--wa-logo { stroke: none; transition: scale .4s var(--ease-out); }
+.menu-chip .menu-chip__icon--phone-filled { width: calc(var(--u) * 22); color: #ff4d4f; }
+.menu-chip .menu-chip__icon--wa-logo { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.menu-chip:hover :is(.menu-chip__icon--phone-filled, .menu-chip__icon--wa-logo) { scale: 1.08; }
+
+/* Use the menu's own scale to decide when its columns need less space. */
+@container page (width < 115em) {
+  .site-nav__list { gap: calc(var(--u) * 22); }
+  .menu { grid-template-columns: calc(var(--u) * 240) 1fr auto; column-gap: calc(var(--u) * 36); }
+  .menu-promo { width: calc(var(--u) * 300); padding-left: calc(var(--u) * 32); }
+  .menu__aside { width: calc(var(--u) * 240); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain, .site-nav__bar, .curtain .menu, .nav-scrim, .menu-item, .menu-item__icon, .menu-item__go, .menu-promo, .menu-promo__icon { transition-duration: .01s; }
+  .curtain .menu.is-anim :is(.menu__intro, li, .menu__heading, .menu-promo, .menu-chip) { animation: none; }
+}
+/* Reflow against the space the scaled content needs, with a tablet-width floor. */
+@container page (width < max(960px, 100em)) {
+  /* header bar + drawer */
+  .site-header {
+    --drawer: 1;
+    --bar-height: max(72px, var(--p) * 150);
+    --bar-gutter: max(16px, var(--gl));
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: auto;
+    max-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: var(--bar-height);
+    align-items: center;
+    column-gap: 16px;
+    padding: 0 var(--bar-gutter);
+    z-index: 20;
+  }
+  .site-header.is-open { background: #05428e; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 20px 40px rgb(0 0 0 / .35); }
+
+  .site-header__logo {
+    position: static;
+    width: min(100%, max(120px, var(--p) * 228));
+    height: auto;
+    grid-column: 1; grid-row: 1;
+  }
+  .site-header__logo img { height: auto; }
+  .site-header__actions, .access { display: contents; }
+
+  .access-btn {
+    position: static;
+    grid-column: 2; grid-row: 1;
+    width: auto; height: auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: max(15px, var(--p) * 16); line-height: 1;
+  }
+  .access-btn__icon, .access-btn__label { position: static; }
+  .access-btn__label { width: auto; height: auto; overflow: visible; clip: auto; }
+  .access-btn__icon { width: 20px; height: 16px; }
+
+  .site-header .btn { display: inline-flex; align-items: center; justify-content: center; }
+  .site-header .btn .btn__label, .site-header .btn .btn__icon { position: relative; inset: auto; }
+
+  .btn--enroll {
+    position: static;
+    grid-column: 3; grid-row: 1;
+    width: auto; height: max(40px, var(--p) * 50);
+    padding: 0 16px; gap: 8px;
+    font-size: max(14px, var(--p) * 15.5); line-height: 1;
+  }
+  .btn--enroll .btn__icon { width: 16px; height: 16px; }
+
+  /* drawer content (hidden until open) — same panels, inline, 1 column */
+  .site-header, .site-header * { --u: 1px; }
+  .access-btn::after { display: none; }
+
+  .site-nav,
+  #menu-acessos { display: none; }
+
+  .site-header.is-open .site-nav,
+  .site-header.is-open #menu-acessos {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0 calc(-1 * var(--bar-gutter));
+    background: #061c46;
+    color: #fff;
+  }
+  .site-header.is-open .site-nav { grid-row: 2; padding: 4px var(--bar-gutter) 0; border-top: 1px solid rgb(255 255 255 / .1); }
+  .site-header.is-open #menu-acessos { grid-row: 3; padding: 8px var(--bar-gutter) 28px; }
+
+  .site-nav__list { position: static; display: block; translate: none; }
+  .site-nav__list > li { display: block; }
+  .site-nav__entry { border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .site-nav__item {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 4px;
+    font-size: 17px; line-height: 24px;
+    color: #fff;
+  }
+  .site-nav__chevron { top: 0; width: 20px; height: 20px; }
+
+  .menu { display: block; padding: 0 0 14px; }
+  .site-nav .menu { display: none; }
+  .site-nav [aria-expanded="true"] + .menu { display: block; }
+  .menu__intro { display: none; }
+  .menu__body { display: grid; gap: 14px; }
+  .menu__col, .menu__col:has(.menu__group) { width: auto; gap: 14px; }
+  .menu-item__go { display: none; }
+  .menu-item, .menu-chip { padding: 9px 8px; }
+  .menu-promo { width: auto; margin: 4px 0 0; padding: 18px 8px 4px; border-left: 0; border-top: 1px solid rgb(255 255 255 / .12); }
+  .menu__aside { width: auto; margin-top: 14px; }
+}
+
+@container page (width < max(960px, 83em)) {
+  .top {
+    height: auto;
+    min-height: 0;
+    container-type: normal;
+    overflow: visible;
+    padding-top: max(72px, var(--p) * 150);
+    background: #05428e;
+  }
+  .site-header { background: #05428e; }
+  .stage { display: contents; }
+  .hero__shade, .hero__course, .hero__seal, .hero__rating, .whatsapp { translate: none; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; }
+  .btn .btn__label, .btn .btn__icon { position: relative; inset: auto; }
+
+  /* hero */
+  .hero { position: relative; inset: auto; background: #0a1c1f; overflow-x: clip; }
+  .hero__backdrop { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .hero__art {
+    --art-width: max(100cqw, var(--art-reference-width));
+    --art-offset: 0px;
+    --lift: min(var(--a) * 175, max(0px, (var(--a) * 1080 - 56.25cqw) * .25));
+  }
+  .hero__wordmark-mask { --letter-lift: var(--lift); }
+  .hero__shade { --sh: 17.7cqw; top: calc(56.25cqw - var(--sh) + var(--lift)); }
+
+  .hero__course, .hero__rating { position: static; pointer-events: auto; }
+  .hero__course { padding: 28px 16px 0; }
+
+  .hero__eyebrow {
+    position: static;
+    align-items: center;
+    font-size: max(17px, var(--u) * 23.5); line-height: 1.3; letter-spacing: .02em;
+  }
+  .hero__cap { margin: 0 10px 0 0; width: 26px; height: 18px; }
+  .hero__eyebrow-line { align-items: center; }
+  .hero__dot { margin: 0 9px; width: 5px; height: 5px; }
+
+  .hero__title {
+    position: static;
+    margin-top: 8px;
+    font-size: max(36px, var(--u) * 72);
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .hero__title span + span { margin-left: 0; }
+
+  .hero__seal { position: static; display: block; height: max(150px, var(--u) * 194); margin: 28px auto 0; }
+
+  .hero__rating {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 16px 96px;
+  }
+  .hero__stars { position: static; width: max(156px, var(--u) * 208); height: auto; }
+  .hero__grade { position: static; font-size: max(26px, var(--u) * 34); line-height: 1.3; margin-top: 6px; }
+  .btn--prices {
+    position: static;
+    width: 100%; max-width: max(360px, var(--u) * 318); height: max(60px, var(--u) * 70);
+    gap: 16px; margin-top: 14px;
+    font-size: max(22px, var(--u) * 27); line-height: 1;
+  }
+  .btn--prices .btn__icon { width: 28px; height: 22px; }
+
+  .whatsapp {
+    position: fixed;
+    left: auto; top: auto; right: 16px; bottom: 16px;
+    width: max(56px, var(--u) * 60); height: max(56px, var(--u) * 60);
+    box-shadow: 0 3px 6px rgb(0 0 0 / .18);
+  }
+  .whatsapp svg { width: 34px; height: 34px; }
+}
+
+@media (max-width: 479.98px) {
+  .access-btn__label {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .site-nav__chevron, .btn__label::before, .btn__label::after, .btn__icon > svg { transition: none; }
+}
