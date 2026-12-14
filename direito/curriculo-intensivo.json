@@ -1,0 +1,23 @@
+[
+  ["1", ["Ciência Política e Teoria do Estado", "Filosofia Geral e do Direito", "Sociologia Jurídica"]],
+  ["2", ["Formas Consensuais de Solução de Conflitos", "Hermenêutica Jurídica", "História do Direito e das Instituições Jurídicas"]],
+  ["3", ["Introdução Ao Estudo de Direito", "Leitura e Produção de Textos", "Teoria Geral do Direito Civil"]],
+  ["4", ["Direito Civil I (Obrigações)", "Metodologia da Investigação Científica", "Prática Extensionista", "Teoria Geral do Processo"]],
+  ["5", ["Direito Penal I", "Direito Penal II", "Medicina Legal e Psicologia Forense"]],
+  ["6", ["Direito Constitucional I", "Direito Constitucional II", "Direito Penal III", "Prática Extensionista"]],
+  ["7", ["Direito Civil II (Contratos)", "Direito Processual Civil I", "Direitos Humanos e Responsabilidade Social"]],
+  ["8", ["Direito Civil III (Responsabilidade Civil)", "Direito Empresarial I", "Direito Processual Civil II", "Prática Extensionista"]],
+  ["9", ["Direito Empresarial II", "Direito Penal IV", "Direito Penal V"]],
+  ["10", ["Direito do Trabalho I", "Direito do Trabalho II", "Direito Penal VI", "Prática Extensionista"]],
+  ["11", ["Direito Ambiental", "Direito Civil IV (Direitos Reais)", "Direito Processual Civil III"]],
+  ["12", ["Direito Civil V (Família)", "Direito Internacional", "Direito Processual Civil IV", "Prática Extensionista"]],
+  ["13", ["Direito Constitucional III", "Direito Eleitoral", "Direito Previdenciário"]],
+  ["14", ["Direito Digital", "Direito do Consumidor", "Prática Extensionista", "Prática Jurídica I"]],
+  ["15", ["Direito Civil VI (Sucessões)", "Direito Econômico e Financeiro", "Direito Processual Civil V"]],
+  ["16", ["Direito Tributário I", "Direito Tributário II", "Ética Profissional", "Prática Extensionista"]],
+  ["17", ["Direito Administrativo I", "Direito Administrativo II", "Direito Processual Civil VI"]],
+  ["18", ["Direito Processual Civil VII", "Direito Processual do Trabalho I", "Direito Processual do Trabalho II"]],
+  ["19", ["Direito Processual Penal I", "Direito Processual Penal II", "Prática Jurídica II"]],
+  ["20", ["Eletiva", "Prática Jurídica III", "Prática Jurídica IV"]],
+  ["0", ["Biodireito (Optativa)", "Direito Desportivo (Optativa)", "Direito Imobiliário, Notarial e Registral (Optativa)", "Direito Urbanístico e Cidades Inteligentes (Optativa)", "Estágio Supervisionado", "Língua Brasileira de Sinais (Optativa)", "Trabalho de Curso"]]
+]
