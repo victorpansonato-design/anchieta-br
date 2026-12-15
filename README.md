@@ -4,6 +4,34 @@ Hero em HTML, CSS e JavaScript, sem build. A composição em zoom de 100% segue 
 
 Para ver, abra `index.html` no navegador ou sirva a pasta com qualquer servidor estático, por exemplo `npx serve .`.
 
+## Segunda versão
+
+A [landing page completa de Direito](direito/index.html) fica em `/direito/`. Sirva a raiz do repositório com um servidor estático para carregar também a matriz intensiva. A rota `/` abre o hero original.
+
+A reformulação segue a abertura em quatro linhas, o filme no scroll, os painéis de imagem e o rodapé tipográfico de Jonathan Morin. A implementação é em HTML, CSS e JavaScript próprios para o repositório. [Jomor Design Clone](https://webflow.com/made-in-webflow/website/jomor-design-clone) · [Demonstração da referência](https://jomor-design-clone.webflow.io/)
+
+O filme curto e os quadros da estudante, do júri e do campus à noite vêm da 55ª Semana Jurídica. A foto da seção de prática vem da cobertura da 56ª edição. A grade do Intensivo usa a matriz pública 2024-21. [Registro UniAnchieta](https://pt.linkedin.com/posts/unianchieta_semanajur%C3%ADdicaunianchieta-direitounianchieta-activity-7384694631411789824-B2_v) · [Cobertura OAB SP](https://www.oabsp.org.br/jornaldaadvocacia/26-10-09-1150-oab-sp-participa-da-quinquagesima-sexta-semana-de-estudos-juridicos-da-fadipa-em-jundiai) · [Matriz intensiva](https://anchieta.br/api/buscar_grade.php?curso=2012&curriculo=2024-21)
+
+O [prompt de execução anterior](PROMPT-DIREITO-V2.md) registra a primeira proposta e as fontes institucionais.
+
+## Terceira versão
+
+A [página de captação de Direito](direito-v3/index.html) fica em `/direito-v3/`. A [segunda versão](direito/index.html) está arquivada na rota `/direito/`, e o [hero original](index.html) fica na raiz. A terceira versão tem HTML, CSS e JavaScript próprios e usa os arquivos de mídia institucionais do repositório.
+
+A revisão da terceira versão combina a abertura fotográfica da UCLA, o arranjo dos cards da UniFAJ e referências de navegação, galerias e blur pesquisadas no 21st.dev. Os estilos e as interações foram implementados em HTML, CSS e JavaScript. [UCLA Undergraduate Admission](https://admission.ucla.edu/) · [UniFAJ](https://unifaj.com.br/) · [Catálogo de navegação do 21st.dev](https://21st.dev/community/components/explore/nav-menu)
+
+O hero alterna duas fotografias do Campus Fornari, ambas com originais de 4.288 × 2.848. O vídeo oficial inicia sem som quando entra na área visível. O seletor de disciplinas reúne destaques por etapa e a matriz pública 2024-21 do Intensivo. O botão do Integral consulta a oferta com o atendimento. [Graduação em Direito](https://anchieta.br/graduacao/direito/) · [Vídeo oficial](https://www.youtube.com/watch?v=ZR927P5-NxA) · [Matriz intensiva](https://anchieta.br/api/buscar_grade.php?curso=2012&curriculo=2024-21)
+
+O [relatório de revisão](direito-v3/REVISAO.md) registra as referências, os critérios por etapa e os testes da página.
+
+## Quarta versão
+
+A [quarta versão](direito-v4/index.html) fica em `/direito-v4/` e parte de uma cópia da terceira, que continua intacta. A cena "Sua formação jurídica" segue a seção de investimentos do Pierre: um ponto cresce até virar um card, e um painel com as abas Formação, Prática e Carreira sobe com o gráfico de carga horária. A seção "Reconhecido por quem avalia o Direito" segue os prêmios do BeConfident: os cards de MEC, OAB, OAB SP e Prefeitura de Jundiaí passam pelo título fixo, e a foto da Semana Jurídica abre em tela cheia. [Pierre](https://lp.pierre.finance/) · [BeConfident](https://beconfident.app/#awards)
+
+Os efeitos usam JavaScript próprio em `v4.js`, sem GSAP, e a rolagem suave usa o [Lenis](https://github.com/darkroomengineering/lenis) 1.3.11 (MIT), copiado em `lenis.min.js`. Com "reduzir movimento" ativado, as seções aparecem em layout estático. As cores seguem a paleta do site do Grupo Anchieta: azul institucional `#0051a0`, botões no degradê de `#0051a0` a `#4786c5` e fundos claros em branco-gelo. A faixa de inscrição usa a foto da estátua dourada da Justiça da terceira versão, que se dissolve no azul da marca. Os botões "Matricule-se" do cabeçalho e "Ver formatos do curso" são amarelos.
+
+A abertura repete a da versão original: logo pulsando dentro do anel de carregamento e o céu da foto surgindo de um clarão branco, com uma máscara do céu do Prédio 3 em `media/predio-3-ceu-*.webp`. O título "Direito" é digitado letra por letra, e o cursor fica piscando no fim. Fora do hero, o cabeçalho some ao rolar para baixo e volta ao rolar para cima. A curva do gráfico é ilustrativa e não representa dados reais por semestre.
+
 ## Estrutura
 
 ```

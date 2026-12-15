@@ -82,12 +82,23 @@
     clearTimeout(coverPreviewTimer);
   }
 
+  // As fotos seguintes do hero só baixam depois do load, sem disputar banda com a primeira.
+  function loadSlide(image) {
+    if (!image.dataset.srcset) return;
+    image.srcset = image.dataset.srcset;
+    image.src = image.dataset.src;
+    delete image.dataset.srcset;
+  }
+  if (document.readyState === 'complete') slides.forEach(loadSlide);
+  else addEventListener('load', () => slides.forEach(loadSlide), { once: true });
+
   async function changeCoverPhoto(direction, automatic = false) {
     if (!automatic) stopCoverPreview();
     if (changingSlide) return;
     changingSlide = !automatic;
     const nextIndex = (slideIndex + direction + slides.length) % slides.length;
     const image = slides[nextIndex];
+    loadSlide(image);
     try {
       await image.decode();
       if (automatic && !canPreviewCover()) return;
