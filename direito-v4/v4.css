@@ -653,3 +653,8 @@ html:not(.intro-on) .hero-flash { display: none; }
 .enrollment .button.primary { background: var(--cta-yellow); color: var(--cta-ink); box-shadow: 0 10px 22px -14px #00142ecc; }
 .institutional .institution-apply:is(:hover, :focus-visible),
 .enrollment .button.primary:is(:hover, :focus-visible) { background: var(--cta-yellow-hover); color: var(--cta-ink); }
+
+/* Hero: fotos extras na rotação. martelo é do Unsplash (licença gratuita); carimbo e caneta foi enviada pela equipe; convivência é do site do Grupo Anchieta. */
+.hero-slide--carimbo { object-position: 58% 55%; }
+.hero-slide--martelo { object-position: 62% 72%; }
+.hero-slide--convivencia { object-position: 50% 46%; }

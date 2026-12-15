@@ -67,7 +67,12 @@ h3 { font: 770 clamp(1.12rem, 1.75vw, 1.52rem)/1.2 var(--display); letter-spacin
 .primary { background: var(--yellow); color: #112744; transition: background-color .3s ease; }
 .primary:is(:hover, :focus-visible) { background-color: var(--white); }
 
+.ui-icon { vertical-align: -.125em; }
+.proof-stars .ui-icon + .ui-icon { margin-left: .14em; }
+.roll-copy { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
+  .cta-roll .roll-copy { display: inline; transform: var(--roll-in); }
   .cta-roll {
     --roll-in: translateY(150%);
     --roll-out: translateY(-150%);
@@ -81,8 +86,9 @@ h3 { font: 770 clamp(1.12rem, 1.75vw, 1.52rem)/1.2 var(--display); letter-spacin
     --roll-out: translateX(150%);
   }
   .cta-roll > span, .cta-roll::after { grid-area: 1 / 1; transition: transform .3s ease; }
-  .cta-roll::after { content: attr(data-label) / ""; transform: var(--roll-in); }
-  :is(.primary, .institution-apply):is(:hover, :focus-visible) .cta-roll > span { transform: var(--roll-out); }
+  .cta-roll[data-label]::after { content: attr(data-label) / ""; transform: var(--roll-in); }
+  :is(.primary, .institution-apply):is(:hover, :focus-visible) .cta-roll > span:first-child { transform: var(--roll-out); }
+  :is(.primary, .institution-apply):is(:hover, :focus-visible) .cta-roll > .roll-copy,
   :is(.primary, .institution-apply):is(:hover, :focus-visible) .cta-roll::after { transform: none; }
 }
 .outline { border-color: #9aaaba; color: var(--deep); }

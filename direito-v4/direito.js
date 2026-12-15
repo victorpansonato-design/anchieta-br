@@ -67,6 +67,7 @@
   let coverVisible = false;
   let coverPreviewPending = true;
   let coverPreviewTimer;
+  const COVER_DELAY = 4500;
 
   function canPreviewCover() {
     return coverPreviewPending && coverVisible && !document.hidden && !reducedMotion.matches;
@@ -74,7 +75,7 @@
 
   function scheduleCoverPreview() {
     clearTimeout(coverPreviewTimer);
-    if (canPreviewCover()) coverPreviewTimer = setTimeout(() => changeCoverPhoto(1, true), root.classList.contains('intro-on') && !root.classList.contains('intro-done') ? 5600 : 2800);
+    if (canPreviewCover()) coverPreviewTimer = setTimeout(() => changeCoverPhoto(1, true), root.classList.contains('intro-on') && !root.classList.contains('intro-done') ? 5600 : COVER_DELAY);
   }
 
   function stopCoverPreview() {
@@ -92,8 +93,10 @@
   if (document.readyState === 'complete') slides.forEach(loadSlide);
   else addEventListener('load', () => slides.forEach(loadSlide), { once: true });
 
+  // Rotação contínua das fotos do hero: troca sozinha a cada ~4,5 s e recomeça a contagem
+  // quando a pessoa troca a foto na mão. Para de vez só com o foco do teclado na foto.
   async function changeCoverPhoto(direction, automatic = false) {
-    if (!automatic) stopCoverPreview();
+    if (!automatic) clearTimeout(coverPreviewTimer);
     if (changingSlide) return;
     changingSlide = !automatic;
     const nextIndex = (slideIndex + direction + slides.length) % slides.length;
@@ -102,7 +105,7 @@
     try {
       await image.decode();
       if (automatic && !canPreviewCover()) return;
-      stopCoverPreview();
+      clearTimeout(coverPreviewTimer);
       const outgoing = slides[slideIndex];
       outgoing.classList.remove('is-current');
       outgoing.setAttribute('aria-hidden', 'true');
@@ -114,12 +117,13 @@
       if (!automatic) coverStatus.textContent = 'Esta foto está indisponível no momento.';
     } finally {
       if (!automatic) changingSlide = false;
+      scheduleCoverPreview();
     }
   }
 
   coverTrigger.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
-    stopCoverPreview();
+    clearTimeout(coverPreviewTimer);
     ignoreCoverClick = false;
     coverPress = { id: event.pointerId, x: event.clientX, y: event.clientY };
     coverTrigger.setPointerCapture(event.pointerId);
@@ -145,7 +149,9 @@
     event.preventDefault();
     changeCoverPhoto(event.key === 'ArrowRight' ? 1 : -1);
   });
-  coverTrigger.addEventListener('focus', stopCoverPreview);
+  coverTrigger.addEventListener('focus', () => {
+    if (coverTrigger.matches(':focus-visible')) stopCoverPreview();
+  });
   coverTrigger.hidden = false;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

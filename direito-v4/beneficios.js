@@ -39,7 +39,7 @@
 
   function updateRotationControl() {
     const staticDisplay = reducedMotion.matches;
-    pause.firstElementChild.textContent = paused || staticDisplay ? '▶' : 'Ⅱ';
+    pause.querySelector('use').setAttribute('href', paused || staticDisplay ? '#icon-play' : '#icon-pause');
     pause.setAttribute('aria-disabled', String(staticDisplay));
     pause.setAttribute('aria-label', staticDisplay
       ? 'Rotação pausada pela preferência de movimento reduzido'
